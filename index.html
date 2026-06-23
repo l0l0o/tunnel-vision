@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON TUNNEL</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #05060d; }
+    canvas { display: block; }
+
+    #ui {
+      position: fixed; inset: 0; pointer-events: none;
+      font-family: "Segoe UI", system-ui, sans-serif; color: #eafcff;
+      user-select: none;
+    }
+    #score {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      font-size: 30px; font-weight: 700; letter-spacing: 2px;
+      text-shadow: 0 0 10px #00e5ff, 0 0 22px #00e5ff;
+    }
+    #faces {
+      position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+      font-size: 14px; letter-spacing: 3px; opacity: .8;
+      text-shadow: 0 0 8px #ff2bd6;
+    }
+    #coins {
+      position: absolute; top: 18px; right: 22px;
+      font-size: 22px; font-weight: 700; letter-spacing: 1px; color: #ffd23f;
+      text-shadow: 0 0 10px #ffd23f, 0 0 20px #ffae00;
+    }
+    #boost {
+      position: absolute; top: 52px; right: 22px;
+      font-size: 18px; font-weight: 700; letter-spacing: 1px; color: #00ffa3;
+      text-shadow: 0 0 10px #00ffa3, 0 0 22px #00ffa3;
+      animation: boostPulse .6s ease-in-out infinite alternate;
+    }
+    @keyframes boostPulse { from { opacity: .65; } to { opacity: 1; } }
+    #repairs {
+      position: absolute; top: 18px; left: 22px;
+      font-size: 20px; font-weight: 700; letter-spacing: 1px; color: #b14bff;
+      text-shadow: 0 0 10px #b14bff, 0 0 20px #b14bff;
+    }
+    .overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      background: radial-gradient(ellipse at center, rgba(5,6,13,.35), rgba(5,6,13,.85));
+    }
+    .overlay h1 {
+      font-size: 54px; margin: 0 0 10px; letter-spacing: 6px;
+      text-shadow: 0 0 16px #00e5ff, 0 0 32px #ff2bd6;
+    }
+    .overlay h1.win {
+      color: #00ffa3;
+      text-shadow: 0 0 18px #00ffa3, 0 0 40px #00ffa3;
+      animation: winGlow .8s ease-in-out infinite alternate;
+    }
+    @keyframes winGlow { from { opacity: .7; transform: scale(1); } to { opacity: 1; transform: scale(1.06); } }
+    .overlay p { font-size: 18px; opacity: .9; margin: 6px 0; }
+    .overlay .hint { margin-top: 22px; font-size: 15px; opacity: .7; letter-spacing: 2px; }
+    .hidden { display: none !important; }
+
+    /* --- Menu de démarrage --- */
+    .menu { display: flex; flex-direction: column; align-items: center; }
+    .menu .goal {
+      font-size: 20px; color: #b14bff; margin: 4px 0 14px;
+      text-shadow: 0 0 12px #b14bff;
+    }
+    .menu .legend { margin: 4px 0 22px; }
+    .menu .legend p { font-size: 15px; opacity: .85; margin: 4px 0; }
+    .menu .best { margin-top: 18px; font-size: 15px; opacity: .7; letter-spacing: 2px; }
+    .btn {
+      pointer-events: auto; cursor: pointer;
+      font: 700 22px "Segoe UI", system-ui, sans-serif; letter-spacing: 3px;
+      color: #05060d; background: #00e5ff; border: none; border-radius: 8px;
+      padding: 14px 42px; margin-top: 8px;
+      box-shadow: 0 0 18px #00e5ff, 0 0 38px #ff2bd6;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover { transform: scale(1.06); box-shadow: 0 0 26px #00e5ff, 0 0 54px #ff2bd6; }
+    .btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div id="score" class="hidden">0</div>
+    <div id="faces" class="hidden">3 FACES</div>
+    <div id="coins" class="hidden">◈ 0</div>
+    <div id="boost" class="hidden">⚡ BOOST</div>
+    <div id="repairs" class="hidden">🔧 0/3</div>
+  </div>
+
+  <!-- Three.js (global THREE) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Modules du jeu : config EN PREMIER, main EN DERNIER -->
+  <script src="js/config.js"></script>
+  <script src="js/tunnel.js"></script>
+  <script src="js/ship.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/obstacles.js"></script>
+  <script src="js/coins.js"></script>
+  <script src="js/boost.js"></script>
+  <script src="js/repairs.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
